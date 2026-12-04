@@ -10,4 +10,9 @@
     <string name="back">Back</string>
     <string name="gagal_memuat">Gagal memuat data. Pastikan server XAMPP/Laragon sudah berjalan.</string>
     <string name="coba_lagi">Coba Lagi</string>
+    <string name="detail_siswa">Detail Siswa</string>
+    <string name="edit_siswa">Edit Siswa</string>
+    <string name="nama1">Nama Siswa :</string>
+    <string name="alamat1">Alamat Siswa :</string>
+    <string name="telpon1">Telpon Siswa :</string>
 </resources>
