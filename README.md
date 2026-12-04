@@ -1,12 +1,14 @@
 # 🌐 Data Siswa — Local REST API
 
-**Activity 9 — Pemrograman Aplikasi Mobile**
+**Activity 9 & 10 — Pemrograman Aplikasi Mobile**
 
-Aplikasi Android untuk menampilkan dan menambah data siswa melalui **REST API lokal (PHP + MySQL)** menggunakan **Retrofit**, **Jetpack Compose**, dan arsitektur **MVVM**.
+Aplikasi Android untuk **menampilkan, menambah, melihat detail, mengubah, dan menghapus** data siswa melalui **REST API lokal (PHP + MySQL)** menggunakan **Retrofit**, **Jetpack Compose**, dan arsitektur **MVVM**.
 
 ---
 
 ## 📱 Bukti Pengerjaan
+
+### Activity 9 — Local REST API (Tampil & Tambah)
 
 | Tambah Siswa | Daftar Siswa |
 |:---:|:---:|
@@ -17,13 +19,50 @@ Aplikasi Android untuk menampilkan dan menambah data siswa melalui **REST API lo
 
 <img width="800" src="https://github.com/user-attachments/assets/f0bcf605-2b1f-4d52-b9ac-0d5e48118ede" />
 
+### Activity 10 — Local REST API 2 (Edit & Hapus)
+
+| Edit Siswa | Konfirmasi Hapus | Setelah Dihapus |
+|:---:|:---:|:---:|
+| <img width="250" src="https://github.com/user-attachments/assets/c1430fa5-0126-4119-a439-641b70942ff3" /> | <img width="250" src="https://github.com/user-attachments/assets/a251b1b3-86bc-4c4b-bf58-58e1511b75b3" /> | <img width="250" src="https://github.com/user-attachments/assets/b6ea2455-a0ea-4ae3-99c4-8d38cb4498e7" /> |
+| Data diubah lewat `editTM.php` | Dialog konfirmasi sebelum menghapus | Data dihapus lewat `deleteTM.php` |
+
 ---
 
 ## ✨ Fitur
 
-- 📋 Menampilkan daftar siswa dari API (`GET`)
-- ➕ Menambah data siswa ke database (`POST`)
-- ⏳ Tampilan loading dan error dengan tombol *Coba Lagi*
+| Fitur | Method | Endpoint |
+|---|:---:|---|
+| 📋 Menampilkan daftar siswa | `GET` | `bacaTeman.php` |
+| ➕ Menambah data siswa | `POST` | `insertTM.php` |
+| 🔍 Melihat detail satu siswa | `GET` | `baca1Teman.php?id=` |
+| ✏️ Mengubah data siswa | `PUT` | `editTM.php?id=` |
+| 🗑️ Menghapus data siswa (dengan konfirmasi) | `DELETE` | `deleteTM.php?id=` |
+
+Aplikasi juga menampilkan tampilan **loading** dan **error** dengan tombol *Coba Lagi*.
+
+---
+
+## 🧭 Alur Aplikasi
+
+```
+Home ──(klik siswa)──► Detail ──(tombol ✏️)──► Edit ──(Submit)──► Home
+  │                      │
+  └──(tombol +)──► Tambah └──(Hapus → Ya)──► Home
+```
+
+---
+
+## 🗂️ Struktur Project
+
+```
+com.example.mydatasiswa
+├── apiservice/     → ServiceApiSiswa (endpoint Retrofit)
+├── modeldata/      → DataSiswa
+├── repositori/     → RepositoryDataSiswa, ContainerApp
+├── uicontroller/   → PetaNavigasi + route (Home, Entry, Detail, Edit)
+├── view/           → HalamanHome, HalamanEntry, HalamanDetail, HalamanEdit
+└── viewmodel/      → Home, Entry, Detail, Edit ViewModel + PenyediaViewModel
+```
 
 ---
 
@@ -31,5 +70,6 @@ Aplikasi Android untuk menampilkan dan menambah data siswa melalui **REST API lo
 
 1. Jalankan **Laragon** → **Start All**
 2. Jalankan `backend/database.sql` di HeidiSQL
-3. Salin file PHP di folder `backend/` ke `C:\laragon\www\umyTI\`
+3. Salin file PHP ke `C:\laragon\www\umyTI\`:
+   `koneks.php`, `bacaTeman.php`, `insertTM.php`, `baca1Teman.php`, `editTM.php`, `deleteTM.php`
 4. Jalankan aplikasi di emulator (base URL: `http://10.0.2.2/umyTI/`)
