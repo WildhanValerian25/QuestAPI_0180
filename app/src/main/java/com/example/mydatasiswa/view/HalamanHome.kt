@@ -45,6 +45,7 @@ import com.example.mydatasiswa.viewmodel.StatusUiSiswa
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(factory = PenyediaViewModel.Factory)
 ){
@@ -74,6 +75,7 @@ fun HomeScreen(
     ){ innerPadding ->
         HomeBody(
             statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = navigateToItemUpdate,
             retryAction = viewModel::loadSiswa,
             modifier = Modifier
                 .padding(innerPadding)
@@ -85,6 +87,7 @@ fun HomeScreen(
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ){
@@ -102,6 +105,7 @@ fun HomeBody(
             } else {
                 DaftarSiswa(
                     itemSiswa = statusUiSiswa.siswa,
+                    onSiswaClick = { onSiswaClick(it.id) },
                     modifier = modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_small))
                 )
             }
